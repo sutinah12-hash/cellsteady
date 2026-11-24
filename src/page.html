@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Inspect an original CSV and export an Excel workbook that preserves leading zeros, long IDs and date-like codes. All processing stays on your device.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,"><title>CellSteady · CSV to Excel</title>
+  <style>/* STYLE */</style>
+</head>
+<body>
+  <header><div class="shell mast"><div class="brand"><span class="mark" aria-hidden="true"><i></i></span>CellSteady</div>
+    <nav><button id="lang" type="button" class="link">中文</button><a href="https://github.com/sutinah12-hash/cellsteady" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+  </div></header>
+  <main class="shell">
+    <section class="hero">
+      <div><h1 data-t="headline"></h1><p data-t="intro"></p></div>
+      <div class="intake"><div class="actions"><button id="choose" class="primary" data-t="choose"></button>
+        <button id="paste" class="secondary" data-t="paste"></button></div><p class="hint" data-t="drop"></p></div>
+    </section>
+    <section class="work" aria-labelledby="file-name">
+      <div class="filebar"><div class="file-heading"><div class="source-name"><span id="sample-tag" class="example" data-t="sample"></span><h2 id="file-name"></h2></div>
+        <p id="source-meta" class="muted"></p></div>
+        <div class="tools"><button id="sample" class="link" data-t="loadSample" hidden></button>
+          <button id="export" class="download" data-t="export" disabled></button></div></div>
+      <details id="settings"><summary data-t="settings"></summary>
+        <div class="options"><label><span data-t="encoding"></span><select id="encoding">
+          <option value="auto" data-t="auto"></option><option value="utf-8">UTF-8</option><option value="gb18030">GB18030 / GBK</option>
+          <option value="utf-16le">UTF-16 LE</option><option value="utf-16be">UTF-16 BE</option><option value="windows-1252">Windows-1252</option>
+        </select></label><label><span data-t="delimiter"></span><select id="delimiter">
+          <option value="auto" data-t="auto"></option><option value="comma" data-t="comma"></option><option value="tab" data-t="tab"></option>
+          <option value="semicolon" data-t="semicolon"></option><option value="pipe" data-t="pipe"></option>
+        </select></label><label class="check"><input id="header-row" type="checkbox" checked><span data-t="header"></span></label></div>
+      </details>
+      <p id="error" class="error" role="alert" hidden></p><p id="status" class="status" role="status" hidden></p>
+      <div id="result" hidden>
+        <p id="ambiguous" class="note" hidden></p>
+        <div class="flags"><h3 id="risk-count"></h3><div id="risk-list" class="risk-list"></div></div>
+        <div class="sheet-head"><h3 data-t="sheet"></h3><span id="page-range" class="range"></span></div>
+        <div class="sheet-scroll"><table id="grid"><thead></thead><tbody></tbody></table></div>
+        <p id="no-body" data-t="noBody" class="note" hidden></p>
+        <div class="paging" id="paging"></div>
+        <section id="inspection" class="inspection" aria-live="polite" hidden>
+          <span id="cell-address" class="address"></span><div class="inspect-detail"><code id="cell-value"></code><p id="cell-help"></p></div>
+        </section>
+        <p id="uneven" class="note" hidden></p>
+        <p class="type-note" data-t="typeHelp"></p>
+      </div>
+    </section>
+    <p class="footer-note" data-t="privacy"></p>
+  </main>
+  <dialog id="paste-box"><form method="dialog"><h2 data-t="pasteTitle"></h2>
+    <label for="paste-input" data-t="pasteHint"></label><textarea id="paste-input" rows="8" spellcheck="false"></textarea>
+    <div class="actions"><button id="use-paste" type="button" class="primary" data-t="usePaste"></button>
+      <button id="close-paste" type="button" class="secondary" data-t="cancel"></button></div></form></dialog>
+  <input id="file" type="file" accept=".csv,.tsv,.tab,.txt,text/csv,text/tab-separated-values" hidden>
+  <noscript>Enable JavaScript to inspect and export your CSV. 请启用 JavaScript 以检查和导出表格。</noscript>
+  <script id="engine" type="text/plain">/* WORKER */</script>
+  <script>/* APP */</script>
+</body>
+</html>
