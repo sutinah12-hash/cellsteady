@@ -1,6 +1,26 @@
 # CellSteady
 
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Runs offline](https://img.shields.io/badge/network-offline-success)
+![Node 20.19+](https://img.shields.io/badge/node-%E2%89%A520.19-informational)
+
 Open a CSV in Excel with `00123` still spelled `00123` and every digit of a long order ID intact. CellSteady shows the source values, explains likely conversions, and lets you make an amount column numeric before exporting a real `.xlsx` workbook. Files are processed on your device.
+
+## Quick start
+
+```sh
+git clone https://github.com/sutinah12-hash/cellsteady.git && cd cellsteady && npm ci --omit=dev   # install
+node cli.mjs inspect examples/orders.csv                                                          # run
+# → 5 records · 5 columns · zero: 4 (first at B2) · Numeric-eligible columns: D
+```
+
+Then write the workbook, with column D as numbers and everything else as text:
+
+```sh
+node cli.mjs convert examples/orders.csv --numbers D -o orders.xlsx
+```
+
+No terminal? The live sample below runs in the browser and never uploads the file.
 
 **[Try the live sample](https://sutinah12-hash.github.io/cellsteady/?lang=en)** · [Download the offline app](https://github.com/sutinah12-hash/cellsteady/releases/download/v0.1.0/cellsteady.html) · [Open the example workbook](https://github.com/sutinah12-hash/cellsteady/releases/download/v0.1.0/example-orders.xlsx) · [简体中文](README.zh-CN.md)
 
@@ -52,3 +72,7 @@ npm run test:browser
 The build embeds the worker, ZIP encoder and sample in `docs/index.html`. The browser test runs offline using local Chrome, downloads a workbook, and compares it byte-for-byte with the command-line export. Set `CHROME_PATH` for a different Chromium executable.
 
 CellSteady is released under the MIT license. The single-file build includes the license for its ZIP encoder. [fflate](https://github.com/101arrowz/fflate) · [License](LICENSE)
+
+---
+
+If CellSteady saves you a spreadsheet cleanup, a ⭐ helps the next person who searches for this problem. Bug reports and pull requests are welcome in [Issues](https://github.com/sutinah12-hash/cellsteady/issues).
