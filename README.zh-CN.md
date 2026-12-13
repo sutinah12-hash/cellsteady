@@ -1,6 +1,26 @@
 # CellSteady
 
+[![MIT 许可证](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![离线运行](https://img.shields.io/badge/network-offline-success)
+![Node 20.19+](https://img.shields.io/badge/node-%E2%89%A520.19-informational)
+
 原始 CSV 中的邮编是 `00123`，交给同事用 Excel 打开，仍然应该是 `00123`。CellSteady 会指出哪些编号容易被改写，让你逐列选择文本或数值，然后直接生成 `.xlsx`。文件始终在本机处理。
+
+## 三步上手
+
+```sh
+git clone https://github.com/sutinah12-hash/cellsteady.git && cd cellsteady && npm ci --omit=dev   # 安装
+node cli.mjs inspect examples/orders.csv                                                          # 运行
+# → 5 records · 5 columns · zero: 4 (first at B2) · Numeric-eligible columns: D
+```
+
+再生成工作簿：D 列按数值写入，其余各列按文本写入。
+
+```sh
+node cli.mjs convert examples/orders.csv --numbers D -o orders.xlsx
+```
+
+不想用终端？直接打开下面的中文示例，文件不会上传。
 
 **[打开中文示例](https://sutinah12-hash.github.io/cellsteady/?lang=zh)** · [下载离线工具](https://github.com/sutinah12-hash/cellsteady/releases/download/v0.1.0/cellsteady.html) · [下载示例工作簿](https://github.com/sutinah12-hash/cellsteady/releases/download/v0.1.0/example-orders.xlsx) · [English](README.md)
 
@@ -50,3 +70,7 @@ npm run test:browser
 ```
 
 单文件产物在 `docs/index.html`。浏览器测试会在本机 Chrome 断网时完成一次下载，并与命令行生成的文件逐字节比对。可用 `CHROME_PATH` 指定其他 Chromium 浏览器。项目使用 MIT 许可证，ZIP 编码来自 [fflate](https://github.com/101arrowz/fflate)。[许可证](LICENSE)
+
+---
+
+如果 CellSteady 帮你省下了一次整理表格的时间，欢迎点一个 ⭐，让更多遇到同样问题的人找到它。问题反馈和 PR 请提到 [Issues](https://github.com/sutinah12-hash/cellsteady/issues)。
